@@ -6,7 +6,7 @@
 **Subject:** URGENT: Finish the Receipt Generator
 
 **Situation:**
-Our lead developer, "Devin," quit yesterday to become a goat farmer. He left the *Medi-Script* project in pieces. We have a client demo in 48 hours.
+Our lead developer, "Devin," quit yesterday to become a goat farmer. He left the *Medi-Script* project in pieces. We have a client demo in 6 hours.
 
 **The Current State:**
 Devin left us three distinct components:
