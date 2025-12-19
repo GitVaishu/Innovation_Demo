@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medi-Script | Receipt Gen</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f4f7f6; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        .med-list { border: 1px solid #ddd; padding: 10px; margin-bottom: 15px; }
+        .btn { background: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+        .btn-add { background: #28a745; margin-top: 10px; }
+        .total-box { font-size: 1.2em; font-weight: bold; text-align: right; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🏥 Medi-Script Generator</h2>
+    
+    <div class="input-group">
+        <label>Patient Name</label>
+        <input type="text" id="patientName" placeholder="Enter name">
+    </div>
+
+    <div id="medicineContainer">
+        <div class="med-row input-group">
+            <input type="text" placeholder="Medicine Name" class="med-name">
+            <input type="number" placeholder="Price ($)" class="med-price" onchange="calculateTotal()">
+        </div>
+    </div>
+    
+    <button class="btn btn-add" onclick="addMedicineRow()">+ Add Medicine</button>
+
+    <div class="total-box">Total: $<span id="totalPrice">0.00</span></div>
+
+    <hr>
+    <button class="btn" onclick="generateReceipt()">🖨️ Generate & Save Receipt</button>
+</div>
+
+<script>
+    // TODO: The math here is a bit "floaty". Needs fixing.
+    function calculateTotal() {
+        let prices = document.getElementsByClassName('med-price');
+        let total = 0;
+        for (let i = 0; i < prices.length; i++) {
+            // BUG HINT: JavaScript floating point math issues happen here
+            total += parseFloat(prices[i].value || 0);
+        }
+        document.getElementById('totalPrice').innerText = total; // Missing .toFixed(2)
+    }
+
+    function addMedicineRow() {
+        let div = document.createElement('div');
+        div.className = 'med-row input-group';
+        div.innerHTML = `
+            <input type="text" placeholder="Medicine Name" class="med-name" style="margin-top:5px">
+            <input type="number" placeholder="Price ($)" class="med-price" onchange="calculateTotal()" style="margin-top:5px">
+        `;
+        document.getElementById('medicineContainer').appendChild(div);
+    }
+
+    // 🚨 THE BROKEN PART
+    function generateReceipt() {
+        const patientName = document.getElementById('patientName').value;
+        const total = document.getElementById('totalPrice').innerText;
+        
+        // Collect medicine data
+        let medicines = [];
+        let medNames = document.getElementsByClassName('med-name');
+        let medPrices = document.getElementsByClassName('med-price');
+        
+        for(let i=0; i<medNames.length; i++){
+            medicines.push({ name: medNames[i].value, price: medPrices[i].value });
+        }
+
+        const payload = {
+            patient: patientName,
+            medicines: medicines,
+            total: total
+        };
+
+        console.log("Attempting to send data:", payload);
+
+        // TODO: CONNECT TO BACKEND
+        // I didn't get around to writing the fetch request. 
+        // You need to POST this 'payload' to http://localhost:3000/api/save-receipt
+        
+        alert("Functionality not implemented! Check console.");
+    }
+</script>
+
+</body>
+</html>
